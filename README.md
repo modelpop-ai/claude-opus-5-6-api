@@ -1,23 +1,54 @@
-# Claude Opus 5.6 API SDK & CLI (`claude-opus-5-6-api`)
+# Claude Opus 5.6 & Sonnet 5.6 API SDK & CLI (`claude-opus-5-6-api`)
 
-Minimal, **zero-dependency Python and Node.js 18+ CLI & SDK** for Anthropic's December 2026 flagship **`claude-opus-5-6`** (**1M context window**, **128K max output**, spatial vision, and always-on **adaptive thinking**) over native **`POST /v1/messages`** and OpenAI-compatible **`POST /v1/chat/completions`** via [ModelPop AI](https://modelpop.dev) — **`$1.25` input / `$6.25` output / `$0.0625` cache read per 1M tokens** (**69% below Anthropic official `$4.00 / $20.00 / $0.20`**), `$0/mo` subscription, and `0%` top-up fee.
+Minimal, **zero-dependency Python and Node.js 18+ CLI & SDK** for Anthropic's December 2026 flagships **`claude-opus-5-6`** (`$1.25/$6.25` per 1M) and **`claude-sonnet-5-6`** (`$0.62/$3.10` per 1M) — **1M context window**, **128K max output**, spatial vision, and always-on **adaptive thinking** over native **`POST /v1/messages`** and OpenAI-compatible **`POST /v1/chat/completions`** via [ModelPop AI](https://modelpop.dev) — **exact 69% below Anthropic official** (cheaper than even Anthropic's 24h async Batch API!), `$0/mo` subscription, and `0%` top-up fee.
 
-- **Live Model Pricing & Specs (`GET /api/pricing`):** https://modelpop.dev/pricing/claude-opus-5-6
+- **Live Model Pricing & Specs (`GET /api/pricing`):** https://modelpop.dev/pricing/claude-opus-5-6 · https://modelpop.dev/pricing/claude-sonnet-5-6
 - **Claude Code / Cursor Migration Guide:** https://modelpop.dev/blog/cut-claude-code-cursor-api-bill-2026
 - **Agent Prompt Hub (`Accept: text/markdown`):** https://modelpop.dev/prompts/model/llm-agents
 - **Open-Source Daily Pricing Tracker:** [modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks) · [Hugging Face Space](https://huggingface.co/spaces/modelpop-ai/multimodal-ai-api-pricing-2026)
 
 ---
 
-## Live Audited Pricing Comparison (`claude-opus-5-6` · Synced `2026-12-22`)
+## Live Audited Pricing Comparison (`claude-opus-5-6` & `claude-sonnet-5-6` · Synced `2026-12-22`)
 
-| Provider | Input (`/1M`) | Output (`/1M`) | Cache Read (`/1M`) | Cache Write 5m / 1h (`/1M`) | Top-Up Fee | Effective Savings |
+| Model & Provider | Input (`/1M`) | Output (`/1M`) | Cache Read (`/1M`) | Cache Write 5m / 1h (`/1M`) | Top-Up Fee | Effective Savings |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ModelPop AI (`claude-opus-5-6`)** | **`$1.25`** | **`$6.25`** | **`$0.0625`** *(95% off)* | **`$1.5625` / `$2.50`** | **`0%`** (`$5` min) | **`-69%` vs Anthropic Official** |
-| **Anthropic Official** | `$4.00` | `$20.00` | `$0.20` | `$5.00` / `$8.00` | — | Official baseline |
-| **OpenRouter** *(incl. 5.5% fee)* | `$4.22` eff. | `$21.10` eff. | `$0.211` eff. | `$5.28` / `$8.44` eff. | `5.5%` | **ModelPop saves ~70.4%** |
+| **ModelPop AI (`claude-opus-5-6`)** | **`$1.25`** | **`$6.25`** | **`$0.0625`** *(95% off)* | **`$1.5625` / `$2.50`** | **`0%`** (`$5` min) | **`-69%` vs Official** *(beats `$2/$10` 24h Batch!)* |
+| Anthropic Official (`claude-opus-5-6`) | `$4.00` | `$20.00` | `$0.20` | `$5.00` / `$8.00` | — | Official baseline |
+| **ModelPop AI (`claude-sonnet-5-6`)** | **`$0.62`** | **`$3.10`** | **`$0.031`** *(95% off)* | **`$0.775` / `$1.24`** | **`0%`** (`$5` min) | **`-69%` vs Official** *(beats `$1/$5` 24h Batch!)* |
+| Anthropic Official (`claude-sonnet-5-6`) | `$2.00` | `$10.00` | `$0.10` | `$2.50` / `$4.00` | — | Official baseline |
+| OpenRouter *(Opus 5.6 / Sonnet 5.6 incl. 5.5% fee)* | `$4.22` / `$2.11` | `$21.10` / `$10.55` | `$0.211` / `$0.1055` | — | `5.5%` | **ModelPop saves ~70.4%–70.6%** |
 
-*Honest Day-1 supply note: `claude-opus-5-6` is currently in Day-1 early access on a primary single tier while additional redundancy tiers roll out. Both CLIs ship a built-in `--fallback-model claude-opus-5-5` (or `claude-sonnet-5-5` at `$0.62/$3.10`) flag for automatic multi-tier failover on transient `429`/`5xx`.*
+*Honest Day-1 supply & zero-400 note: Both `claude-opus-5-6` and `claude-sonnet-5-6` are in Day-1 early access on a primary tier while additional redundancy tiers roll out (`--fallback-model claude-opus-5-5` or `claude-sonnet-5-5` included). ModelPop's gateway automatically normalizes legacy `thinking.type="between_tools"`, `"disabled"`, and `temperature` payloads on `claude-sonnet-5-6` so existing `5-5` clients upgrade with zero HTTP 400 errors.*
+
+---
+
+## Copy-Ready `cURL` — Native `/v1/messages` with Adaptive Thinking & Prompt Caching
+
+```bash
+curl -sS -X POST https://modelpop.dev/v1/messages \
+  -H "x-api-key: $MODELPOP_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "claude-opus-5-6",
+    "max_tokens": 4096,
+    "thinking": { "type": "adaptive" },
+    "output_config": { "effort": "medium" },
+    "system": [
+      {
+        "type": "text",
+        "text": "You are a senior distributed-systems engineer. Return concise, production-ready answers.",
+        "cache_control": { "type": "ephemeral" }
+      }
+    ],
+    "messages": [
+      { "role": "user", "content": "Audit a Redis-backed Idempotency-Key lock for split-brain edge cases." }
+    ]
+  }'
+```
+
+*(Swap `"model": "claude-sonnet-5-6"` for `$0.62/$3.10` per 1M tokens — `~16.1M` input / `~3.2M` output tokens per `$10`.)*
 
 ---
 
@@ -26,7 +57,7 @@ Minimal, **zero-dependency Python and Node.js 18+ CLI & SDK** for Anthropic's De
 ```bash
 export ANTHROPIC_BASE_URL="https://modelpop.dev"
 export ANTHROPIC_AUTH_TOKEN="sk-your-modelpop-key"
-claude --model claude-opus-5-6
+claude --model claude-opus-5-6      # or: claude --model claude-sonnet-5-6
 ```
 
 ---
