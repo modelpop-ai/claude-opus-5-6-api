@@ -139,8 +139,8 @@ node --test test_opus56.mjs
 ## Ecosystem & Billing
 - **ModelPop AI Gateway:** https://modelpop.dev · [Live Pricing JSON](https://modelpop.dev/api/pricing) · [30d Reliability Proof](https://modelpop.dev/api/public/reliability)
 - **Billing & Refund Boundaries:** One-time prepaid USD packs (`$5 / $20 / $50 / $100`) via **Waffo Pancake MoR** (Visa, Mastercard, AMEX, JCB, Apple Pay, Google Pay, Alipay, WeChat Pay & local wallets); `$0/mo`, `0%` top-up fee. Consumed API credits are strictly non-refundable; remaining unused prepaid balance is refundable within 14 calendar days ([Refund Policy](https://modelpop.dev/refund-policy)).
-- **Hosted Remote HTTP MCP (`v1.1.8` · `mcptry 100/100`, `#1` in Design & Creative):** `https://modelpop.dev/mcp` · **Agent Skills:** `npx skills add modelpop-ai/skills`
-- **ComfyUI Manager (1-Click) & n8n (`v1.0.4`):** [comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop) · [n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
+- **Hosted Remote HTTP MCP (`v1.1.10` · `mcptry 100/100`, `#1` in Design & Creative):** `https://modelpop.dev/mcp` · **Agent Skills (`v1.2.3`):** `npx skills add modelpop-ai/skills`
+- **ComfyUI Manager (1-Click, `v1.0.3`) & n8n (`v1.0.6`):** [comfyui-modelpop](https://github.com/modelpop-ai/comfyui-modelpop) · [n8n-nodes-modelpop](https://github.com/modelpop-ai/n8n-nodes-modelpop)
 - **Companion Zero-Dependency MIT SDKs:** [`gpt-6-3-astra-api`](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [`seedance-2-6-api`](https://github.com/modelpop-ai/seedance-2-6-api) · [`kling-4-5-api`](https://github.com/modelpop-ai/kling-4-5-api) · [`magi-2-api`](https://github.com/modelpop-ai/magi-2-api) · [`happywan-api`](https://github.com/modelpop-ai/happywan-api) · [`minimax-h3-api`](https://github.com/modelpop-ai/minimax-h3-api) · [`midjourney-rest-api`](https://github.com/modelpop-ai/midjourney-rest-api) · [`nano-banana-3-api`](https://github.com/modelpop-ai/nano-banana-3-api)
 
 ## License
